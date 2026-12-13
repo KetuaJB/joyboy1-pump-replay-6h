@@ -1,8 +1,8 @@
-// joyboy1-pump-replay-6h: organic-momentum paper-trading bot for the pump.fun 6h replay.
-// The grader runs `node /bot/main.ts`; the strategy lives in strategy.ts and the protocol shim
-// is the kit's sdk/ts/makefun-bot.ts, vendored byte for byte in vendor/.
-
+// Entrypoint for the crowd-confirmed dip-pyramid replay bot.
+// The harness speaks the agent-fun/replay/v2 batch protocol over stdio; the vendored
+// shim in vendor/ handles framing, and strategy.ts holds every trading decision.
 import { runBot } from './vendor/makefun-bot.ts';
 import { createStrategy, DEFAULT_PARAMS } from './strategy.ts';
 
-await runBot(createStrategy(DEFAULT_PARAMS));
+const strategy = createStrategy(DEFAULT_PARAMS);
+await runBot(strategy);
